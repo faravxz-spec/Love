@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una cartita para ti</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #ffffff;
+            color: #4f3f35;
+            font-family: 'sans-serif', Arial, ease-in-out;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Lluvia de corazones flotantes de fondo modificados */
+        .corazon-cayendo {
+            position: fixed;
+            top: -10%;
+            font-size: 26px; /* Un poquito más grandes para que luzcan hermosos */
+            user-select: none;
+            pointer-events: none;
+            animation: caer linear infinite;
+            z-index: 1;
+        }
+        @keyframes caer {
+            0% { top: -10%; transform: translateX(0) rotate(0deg); opacity: 0.9; }
+            100% { top: 110%; transform: translateX(80px) rotate(360deg); opacity: 0; }
+        }
+
+        /* Estilo base de pantallas */
+        .pantalla {
+            display: none;
+            width: 90%;
+            max-width: 420px;
+            z-index: 10;
+            animation: aparecer 0.4s ease-in-out forwards;
+        }
+        .activa {
+            display: block !important;
+        }
+        @keyframes aparecer {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Pantalla 1: Gatito Inicial */
+        .gatito-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+        }
+        .gatito-img {
+            width: 160px;
+            height: auto;
+        }
+        .texto-gatito {
+            color: #d35252;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* Pantalla 2 y 3: Sobres */
+        .sobre-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+        .sobre-img {
+            width: 240px;
+            height: auto;
+        }
+        .texto-sobre {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        /* Pantalla 4: Cuaderno de la Carta */
+        .cuaderno {
+            background-color: #ffffff;
+            background-image: linear-gradient(#e8f4f8 1px, transparent 1px);
+            background-size: 100% 2rem;
+            border-left: 2px solid #ff9999;
+            box-shadow: 0px 5px 20px rgba(0,0,0,0.1);
+            padding: 30px 20px 30px 40px;
+            border-radius: 4px;
+            text-align: left;
+            position: relative;
+            line-height: 2rem;
+        }
+        .titulo-carta {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            font-size: 22px;
+            text-align: center;
+            color: #333;
+            margin: 0 0 15px 0;
+            font-weight: bold;
+        }
+        .texto-carta {
+            font-family: 'sans-serif', Arial;
+            font-size: 16px;
+            color: #444;
+        }
+        .texto-carta p {
+            margin: 0 0 2rem 0;
+            text-indent: 15px;
+        }
+        .firma {
+            text-align: right;
+            font-weight: bold;
+            color: #333;
+            margin-top: 20px;
+        }
+        .boton-final {
+            display: block;
+            background-color: #ff527b;
+            color: white;
+            border: none;
+            padding: 12px;
+            width: 60%;
+            margin: 20px auto 0 auto;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio incorporado con tu canción -->
+    <audio id="musicaFondo" loop>
+        <source src="https://pub-c5e31b5cdafb419a9911613bf7b9a0ce.r2.dev/Elvis%20Presley%20-%20Can't%20Help%20Falling%20In%20Love%20(Official%20Audio).mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- PANTALLA 1: EL GATITO -->
+    <div id="p1" class="pantalla activa">
+        <button class="gatito-btn" onclick="pasarA(2)">
+            <img class="gatito-img" src="https://i.pinimg.com/736x/a1/92/d5/a192d5e43af550b13a2cf7e46fd05cbb.jpg" alt="Gatito">
+        </button>
+        <div class="texto-gatito">¡Mira te llegó una cartita¡</div>
+    </div>
+
+    <!-- PANTALLA 2: SOBRE CERRADO -->
+    <div id="p2" class="pantalla">
+        <div class="texto-sobre">Qué será??</div>
+        <button class="sobre-btn" onclick="pasarA(3)">
+            <img class="sobre-img" src="https://i.pinimg.com/736x/9f/c6/43/9fc6433cb7a0f57f372518aed30a9100.jpg" alt="Sobre Cerrado">
+        </button>
+    </div>
+
+    <!-- PANTALLA 3: SOBRE ABIERTO -->
+    <div id="p3" class="pantalla">
+        <div class="texto-sobre">*Lo abre*</div>
+        <button class="sobre-btn" onclick="pasarA(4)">
+            <img class="sobre-img" src="https://i.pinimg.com/736x/df/92/93/df929364c1816ffbeff677819abcf8cf.jpg" alt="Sobre Abierto">
+        </button>
+    </div>
+
+    <!-- PANTALLA 4: LA CARTA -->
+    <div id="p4" class="pantalla">
+        <div class="cuaderno">
+            <div class="titulo-carta">Mi Amorcito</div>
+            
+            <div class="texto-carta">
+                <p>Holaa Johancito, hoy no tengo muchas ideas sabes perdón si no me expreso bien, pero eres una persona demasiado importante en mi vida, se puede decir que hasta la única, de verdad aprecio que tengas paciencia por que se que soy ultra super duper molesta y gracias por aguantarme, no se que haría sin ti enserio y tampoco se que pasará pero por favor nunca te vayas, yo lograre que estemos juntos si, sea como sea, estoy muy feliz, por que de verdad, no puedo ni describir lo que siento ahora mismo, gracias te amo como a nadie en este mundo.</p>
+                
+                <p>Siempre serás una persona especial pase lo que pase, y si no podemos estar juntos ahora yo te buscaré si, y estaremos juntos por siempre, no es juego, lo estoy diciendo enserio, no vamos a casar tu y yo y viviremos felices, matándonos pero muy felices y juntos, aunque no quiero alejarme de ti tampoco, pero no lo hare, no creo que soportaría eso.</p>
+                
+                <p>Tendremos muchos hijitos Johan, no eran 4 que querías? Los tendremos todos, yo siempreeee pero siempreeeee te amare, y discúlpame por hacerte enojar siempre, es mi manera de decirte te amo 😔, enserio quiero todo contigo mi amor, y se que me estoy pasando de cursi y esas cosas pero eres mi esposo y mi mejor amigo, siempre y para siempre, hasta luego de la muerte, te amu</p>
+                
+                <div class="firma">Siempre tuyaaaa.</div>
+            </div>
+            
+            <button class="boton-final">Solo eres tú!</button>
+        </div>
+    </div>
+
+    <script>
+        // Lluvia exclusiva de los corazones rosa solicitados
+        function lluvia() {
+            setInterval(() => {
+                const c = document.createElement('div');
+                c.classList.add('corazon-cayendo');
+                c.innerText = '💗'; // Corazón rosa con brillo
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                c.style.fontSize = (Math.random() * 10 + 20) + 'px';
+                document.body.appendChild(c);
+                c.addEventListener('animationend', () => c.remove());
+            }, 300);
+        }
+        window.onload = lluvia;
+
+        // Control de pantallas
+        function pasarA(pantallaDestino) {
+            if(pantallaDestino === 2) {
+                document.getElementById('musicaFondo').play().catch(e => console.log("Sonando"));
+            }
+            document.querySelectorAll('.pantalla').forEach(p => p.classList.remove('activa'));
+            document.getElementById('p' + pantallaDestino).classList.add('activa');
+        }
+    </script>
+</body>
+</html>
